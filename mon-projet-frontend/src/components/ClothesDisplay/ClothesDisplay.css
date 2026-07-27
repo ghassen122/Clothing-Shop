@@ -60,24 +60,24 @@
 }
 .clothes-item .flex-price-button .add{
 
-  padding-top: 12px; 
-  padding-left:5px;
-  margin-left:5px;
+    padding: 8px 12px;  /* Padding uniforme */
+  margin-left: 5px;
   margin-right: 10px;
-  margin-bottom: 10px;     /* taille du bouton */
-  background-color:beige ;
+  margin-bottom: 10px;     
+  background-color: beige;
   color: #b68f5f;
   border: none;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  height:40px;
-  width:130px;
+  height: auto;  /* Au lieu de 40px fixe */
+  min-width: 140px;  /* min-width au lieu de width */
   display: flex;
-  justify-content: space-around;
-  gap: 10px;
- 
+  align-items: center;  /* 👈 TRÈS IMPORTANT */
+  justify-content: center;  /* Centre horizontalement aussi */
+  gap: 8px;
+  white-space: nowrap;  /* Empêche le texte de casser */
     
 }
 
@@ -89,11 +89,7 @@
   padding-left: 0px;
   gap: 20px;
 }
-.clothes-item .flex-price-button .add p{
-    padding-right: 0px;
-    margin-right: 0px;
-    
-}
+
 
 .clothes-item .flex-price-button{
 
