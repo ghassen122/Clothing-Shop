@@ -58,7 +58,7 @@ const ClothesDisplay = ({ category }) => {
         {filteredClothes.map(item => (
           
           <div key={item._id} className='clothes-item'>
-            <img src={`${url}/images/${item.image}`} className='img' />
+            <img src={item.image} className='img' />
             <h3>{item.name}</h3>
             <div className='flex-price-button'>
               <p className='price'>{item.price} $</p>
