@@ -1,6 +1,6 @@
 import './Login.css'
 import React, { useState ,useContext} from 'react'
-import headerimage from  '../../assets/header-image.png'
+import headerimage from  '../../assets/header-image.jpg'
 import { ClothesContext } from '../../context/context';
 import axios from 'axios';
 import { toast } from 'react-toastify'

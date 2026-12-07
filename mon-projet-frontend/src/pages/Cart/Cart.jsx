@@ -2,10 +2,11 @@ import React, { useContext } from 'react'
 import './Cart.css'
 import { ClothesContext } from '../../context/context';
 import { useNavigate } from 'react-router-dom';
+import { optimizeCloudinaryUrl } from '../../utils/cloudinary';
 
 const Cart = () => {
 
-  const {cartItems, Clothes_list, removeFromCart,getTotalCartAmount,url,currency} = useContext(ClothesContext);
+  const {cartItems, Clothes_list, removeFromCart,getTotalCartAmount,currency} = useContext(ClothesContext);
   const navigate = useNavigate();
 
   return (
@@ -20,7 +21,13 @@ const Cart = () => {
           if (cartItems[item._id]>0) {
             return (<div key={index}>
               <div className="cart-items-title cart-items-item">
-                <img src={url+"/images/"+item.image} alt="" />
+                <img
+                  src={optimizeCloudinaryUrl(item.image, { width: 100, height: 100 })}
+                  alt={item.name}
+                  width={50}
+                  height={50}
+                  loading='lazy'
+                />
                 <p>{item.name}</p>
                 <p>{currency}{item.price}</p>
                 <div>{cartItems[item._id]}</div>

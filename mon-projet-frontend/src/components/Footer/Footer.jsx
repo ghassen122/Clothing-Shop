@@ -3,7 +3,7 @@ import './Footer.css'
 import facebook_icon from "../../assets/facebook_icon.png";
 import twitter_icon from "../../assets/twitter_icon.png";
 import linkedin_icon from "../../assets/linkedin_icon.png";
-import logo2 from '../../assets/logo2.png';
+import logo2 from '../../assets/logo2-optimized.png';
 
 const Footer = () => {
   return (

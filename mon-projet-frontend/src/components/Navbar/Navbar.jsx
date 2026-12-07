@@ -1,6 +1,6 @@
 import React, { useContext, useState, useEffect } from 'react'
 import logo from '../../assets/logo.png';
-import logo2 from '../../assets/logo2.png';
+import logo2 from '../../assets/logo2-optimized.png';
 import basket from '../../assets/basket.png';
 import basket1 from '../../assets/basket1.png';
 import { assets } from '../../assets/assets'
@@ -23,7 +23,7 @@ const Navbar = () => {
   return (
     <div className="navbar">
 
-      <Link>  <img className='logo' src={logo2} alt="" /> </Link>
+      <Link>  <img className='logo' src={logo2} width={200} height={133} alt="" /> </Link>
 
       <ul className='navbar-menu'>
         <Link to="/" onClick={() => setMenu("home")} className={`${menu === "home" ? "active" : ""}`}>home</Link>
@@ -39,14 +39,14 @@ const Navbar = () => {
             {getCountCartItems() > 0 && (
               <div className="dot">{getCountCartItems()}</div>
             )}
-          <img src={basket1} className='basket-img' />
+          <img src={basket1} width={48} height={48} className='basket-img' />
 
           </div>
         </Link>
 
         {!token ? <Link to="/Login"> <button>login</button></Link>
           : <div className='navbar-profile'>
-            <img src={assets.profile_icon} alt="" />
+            <img src={assets.profile_icon} width={26} height={32} alt="" />
             <ul className='navbar-profile-dropdown'>
               <li onClick={() => navigate('/myorders')}> <p>Orders</p></li>
               <hr />

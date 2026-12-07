@@ -8,8 +8,8 @@ const AppDownload = () => {
         <div className='app-download' id='app-download'>
             <p>For Better Experience Download <br />Tomato App</p>
             <div className="app-download-platforms">
-                <img src={play_store} alt="" />
-                <img src={app_store} alt="" />
+                <img src={play_store} width={216} height={69} loading='lazy' alt="" />
+                <img src={app_store} width={199} height={69} loading='lazy' alt="" />
             </div>
         </div>
     )

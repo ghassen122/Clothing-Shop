@@ -40,9 +40,10 @@ import React, { useContext } from 'react';
 import { ClothesContext } from '../../context/context';
 import './ClothesDisplay.css';
 import basket1 from '../../assets/basket1.png';
+import { optimizeCloudinaryUrl } from '../../utils/cloudinary';
 
 const ClothesDisplay = ({ category }) => {
-  const { Clothes_list, url, addToCart } = useContext(ClothesContext);
+  const { Clothes_list, addToCart } = useContext(ClothesContext);
 
   // Filtrage des vêtements
   let filteredClothes = Clothes_list
@@ -58,12 +59,19 @@ const ClothesDisplay = ({ category }) => {
         {filteredClothes.map(item => (
           
           <div key={item._id} className='clothes-item'>
-            <img src={item.image} className='img' />
+            <img
+              src={optimizeCloudinaryUrl(item.image, { width: 480, height: 340 })}
+              alt={item.name}
+              width={480}
+              height={340}
+              loading='lazy'
+              className='img'
+            />
             <h3>{item.name}</h3>
             <div className='flex-price-button'>
               <p className='price'>{item.price} $</p>
               <button className='add' onClick={() => addToCart(item._id)}>
-                <img src={basket1} className='imag' />
+                <img src={basket1} width={48} height={48} loading='lazy' className='imag' />
                 <p className='padd'>Add to cart</p>
               </button>
             </div>
