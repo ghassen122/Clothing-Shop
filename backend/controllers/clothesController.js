@@ -63,7 +63,7 @@ cloudinary.config({
 // 1. LIST CLOTHES
 const listClothes = async (req, res) => {
     try {
-        const clothes = await clothesModel.find({});
+        const clothes = await clothesModel.find({}).lean();
         res.json({ success: true, data: clothes });
     } catch (error) {
         console.log(error);
